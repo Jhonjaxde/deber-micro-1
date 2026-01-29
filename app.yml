@@ -1,0 +1,17 @@
+http:
+  routers:
+    router-app-books:
+      entryPoints:
+        - http
+      rule: PathPrefix(`/`)
+      service: service-app-books
+  services:
+    service-app-books:
+      loadBalancer:
+        servers:
+          - url: http//127.0.0.1:8080
+          - url: http//127.0.0.1:8081
+#    router-app-authors:
+#      entryPoints:
+#        - http
+#      rule: PathPrefix(`/books`)
