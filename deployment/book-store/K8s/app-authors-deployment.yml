@@ -1,0 +1,68 @@
+
+---
+apiVersion: autoscaling/v1
+kind: Deployment
+metadata:
+  name: app-authors
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-authors
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: app-authors
+          image: jjarteaga/app-authors:latest
+          ports:
+            - containerPort: 8080
+          imagePullPolicy: Always
+          env:
+            - name: QUARKUS_DATASOURCE_JDBC_URL
+              value: dbc:postgresql://dbserver:5432/distribuida
+            - name: QUARKUS_DATASOURCE_USERNAME
+              value: postgres
+              name: QUARKUS_DATASOURCE_PASSWORD
+              value: labcom,2015
+              name: QUARKUS_HTTP_PORT
+              value: "8080"
+              name: CONSULT_HOST
+              value: consul
+              name: CONSUL_PORT
+              value: "8500"
+              name: QUARKUS_FLY_ACTIVE
+              value: "true"
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+
+
+#apiVersion: v1
+#kind: Service
+#metadata:
+#  name: app-authors-service
+#spec:
+#  type: ClusterIP
+#  selector:
+#    app: app-authors
+#  ports:
+#    protocol: TCP
+#    port: 8080
+#    targetPort: 8080
+
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: app-authors-npa
+spec:
+  minReplicas: 1
+  maxReplicas: 10
+  scaleTargetRef:
+    kind: Deployment
+    name: app-authors
+  metrics:
+    type:
