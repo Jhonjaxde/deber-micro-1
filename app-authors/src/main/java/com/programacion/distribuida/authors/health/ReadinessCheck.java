@@ -1,4 +1,4 @@
-package com.programacion.ditribuida.autors.health;
+package com.programacion.distribuida.authors.health;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;

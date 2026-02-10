@@ -1,4 +1,4 @@
-package com.programacion.ditribuida.autors.health;
+package com.programacion.distribuida.authors.health;
 
 import org.eclipse.microprofile.health.HealthCheck;
 import org.eclipse.microprofile.health.HealthCheckResponse;

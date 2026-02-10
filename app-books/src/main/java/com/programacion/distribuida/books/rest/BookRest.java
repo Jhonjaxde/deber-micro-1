@@ -17,6 +17,7 @@ import io.smallrye.stork.api.Service;
 import io.smallrye.stork.api.ServiceInstance;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -60,6 +61,7 @@ public class BookRest {
 
     @GET
     @Path("/{isbn}")
+    @Transactional
     public Response findByIsbn(@PathParam("isbn") String isbn) {
 
         return bookRepository.findByIdOptional(isbn)
@@ -78,20 +80,17 @@ public class BookRest {
 
     @GET
     @Path("/")
+    @Transactional
     public List<BookDto> findAll() {
-        return bookRepository.streamAll()
+        // Obtener todos los libros (dentro de transacción activa)
+        return bookRepository.listAll()
+                .stream()
                 .map(book -> {
-                            BookDto dto = new BookDto();
-                            mapper.map(book, dto);
-                            return dto;
-                        }
-                ).map(book -> {
-                            var authors = authorRestClient.findByBook(book.getIsbn());
-                            book.setAuthors(List.of());
-                            book.setAuthors(authors);
-                            return book;
-                        }
-                ).toList();
+                    BookDto dto = new BookDto();
+                    mapper.map(book, dto);
+                    return dto;
+                })
+                .toList();
     }
 
     @GET

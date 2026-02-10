@@ -11,8 +11,6 @@ pluginManagement {
     }
 }
 rootProject.name="Deber-microprofile"
-include("app-cliente")
 include("app-authors")
 include("app-books")
-include("app-recommend")
 include("app-customers")

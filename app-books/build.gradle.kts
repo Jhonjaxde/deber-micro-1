@@ -36,6 +36,9 @@ dependencies {
     implementation("io.quarkus:quarkus-rest-client")
     implementation("io.quarkus:quarkus-rest-client-jsonb")
 
+    //Health Check
+    implementation("io.quarkus:quarkus-smallrye-health")
+
     //Service Discovery
 
     implementation("io.quarkus:quarkus-smallrye-stork")

@@ -33,6 +33,9 @@ dependencies {
     implementation("io.quarkus:quarkus-hibernate-orm-panache")
     implementation("io.quarkus:quarkus-jdbc-postgresql")
 
+    //Health Check
+    implementation("io.quarkus:quarkus-smallrye-health")
+
     //Service Discovery
 
     implementation("io.quarkus:quarkus-smallrye-stork")

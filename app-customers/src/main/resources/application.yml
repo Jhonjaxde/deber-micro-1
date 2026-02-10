@@ -5,8 +5,11 @@ spring:
     name: app-customers
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
-    username: customer_user
-    password: secure_password
+    username: postgres
+    password: jhonuce
+  jpa:
+    hibernate:
+      ddl-auto: update
   cloud:
     consul:
       host: localhost
@@ -18,5 +21,22 @@ spring:
           -traefik.http.routers.router-app-customers.rule=PathPrefix(`/app-customers`)
           -traefik.http.middlewares.app-customers-stripprefix.stripprefix.prefixes=/app-customers
           -traefik.http.routers.customers.middlewares=app-customers-stripprefix
+
+services:
+  recommend:
+    url: http://localhost:9090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
 
 

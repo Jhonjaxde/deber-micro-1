@@ -33,19 +33,19 @@ public class BookLifecycle {
     Vertx vertx;
 
     @Inject
-    @ConfigProperty(name = "quarkus.http.port", defaultValue = "8030")
+    @ConfigProperty(name = "quarkus.http.port", defaultValue = "8075")
     Integer appPort;
     
     String serviceId;
     ConsulClient consulClient;
 
     public void init(@Observes StartupEvent event, Vertx vertx) {
-        System.out.println("*****BookLifecycle.init() - Registrando servicio en Consul");
-        System.out.println(vertx);
+        System.out.println("*****BookLifecycle.init() - Intentando registrar servicio en Consul");
         try {
             ConsulClientOptions options = new ConsulClientOptions()
                     .setHost(consulHost)
-                    .setPort(consulPort);
+                    .setPort(consulPort)
+                    .setConnectTimeout(2000);
 
             this.consulClient = ConsulClient.create(vertx, options);
 
@@ -73,11 +73,11 @@ public class BookLifecycle {
 
             consulClient.registerService(serviceOptions).subscribe().with(
                     ok -> System.out.println("✓ Servicio app-books registrado en Consul"),
-                    err -> System.out.println("✗ ERROR registrando app-books: " + err));
+                    err -> System.out.println("⚠ WARN: No se pudo registrar en Consul (¿está corriendo?): " + err.getMessage()));
 
         } catch (Exception e) {
-            System.err.println("Error en BookLifecycle.init(): ");
-            e.printStackTrace();
+            System.out.println("⚠ WARN: Consul-Bootstrap error (es seguro ignorar en desarrollo): " + e.getMessage());
+            System.out.println("  Para usar Consul: docker run -d -p 8500:8500 --name consul consul:latest");
         }
     }
 

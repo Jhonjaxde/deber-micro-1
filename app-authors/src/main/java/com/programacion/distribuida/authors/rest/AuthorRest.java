@@ -4,6 +4,7 @@ import com.programacion.distribuida.authors.db.Author;
 import com.programacion.distribuida.authors.repo.AuthorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -31,12 +32,14 @@ public class AuthorRest {
     AtomicInteger index = new AtomicInteger(0);
 
     @GET
+    @Transactional
     public List<Author> findAll() {
         return authorRepository.listAll();
     }
 
     @GET
     @Path("/{id}")
+    @Transactional
     public Response findById(@PathParam("id") Integer id) {
         return authorRepository.findByIdOptional(id)
                 .map(obj ->{
@@ -52,6 +55,7 @@ public class AuthorRest {
 
     @GET
     @Path("/find/{isbn}")
+    @Transactional
     public List<Author> findByBook(@PathParam("isbn") String isbn) {
         return authorRepository.findByBook(isbn).stream()
                 .map(obj ->{

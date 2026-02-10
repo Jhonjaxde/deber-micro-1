@@ -19,7 +19,7 @@ public class PurcharseOrder {
     private LocalDate deliveredOn;
     private BigDecimal total;
 
-    @JoinColumn(name = "id")
+    @JoinColumn(name = "customer_id")
     @ManyToOne
     private Customer customer;
 
